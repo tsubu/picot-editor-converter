@@ -27,34 +27,13 @@ Picot Editor Bridge uses the WordPress AI Client to optimize your WordPress post
 
 == Changelog ==
 
-= 1.3.2 =
-* Applied WordPress.org submission guardrails for REST permissions, identifiers, coding standards, and release packaging.
-
-= 1.3.1 =
-* Added English source strings and a complete Japanese translation for the settings and editor interfaces.
-
-= 1.3.0 =
-* Renamed the plugin to Picot Editor Bridge (`picot-editor-bridge`).
-* Migrated saved settings automatically from previous slugs.
-
-= 1.2.0 =
-* Renamed plugin slug to `picot-web-standards-ai-rewrite` and display name to Picot Web Standards AI Rewrite.
-* Migrated saved settings automatically from the legacy slug.
-
-= 1.1.0 =
-* Migrated from direct Gemini API keys to WordPress AI Client connectors.
-* Added support for Claude (Anthropic), Google Gemini, and OpenAI in one model list.
-
 = 1.0.0 =
-* Initial release.
+* Initial release of Picot Editor Bridge.
+* Supports Claude (Anthropic), Google Gemini, and OpenAI through WordPress AI Client connectors.
+* Optimizes post and page content for the current Block Editor or Classic Editor format.
+* Includes English and Japanese interfaces, common instructions, and per-editor additional instructions.
 
 == Upgrade Notice ==
 
-= 1.3.0 =
-Deactivate the old `picot-web-standards-ai-rewrite` folder if present, then activate this plugin. Saved model settings are migrated automatically.
-
-= 1.2.0 =
-Deactivate the old `web-standards-ai-rewrite` folder if present, then activate this plugin. Saved model settings are migrated automatically.
-
-= 1.1.0 =
-API keys are no longer stored in this plugin. Connect providers under Settings → Connectors, then refresh the model list.
+= 1.0.0 =
+Initial release.
