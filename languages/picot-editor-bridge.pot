@@ -1,0 +1,357 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-19 04:21+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:94
+msgid "Security check failed."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:97
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:362
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:195
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:219
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:174
+msgid "Settings"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:184
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:185
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:205
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:349
+msgid "Picot Editor Bridge"
+msgstr ""
+
+#. Plugin description shown on the Plugins screen.
+msgid "Reviews posts and pages and adapts them to the current editor format, applying AI-powered blocks, markup, structure optimization, and fine-grained proofreading."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:229
+msgid "Article content"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:234
+msgid "Additional instructions for this optimization"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:350
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:27
+msgid ""
+"Optimizes the editor content with AI for the current editor. It also "
+"optimizes the structure and corrects minor typographical errors."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:351
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:30
+msgid "Additional instructions"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:352
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:32
+msgid "Use this only for the current optimization. It is not saved."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:353
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:364
+msgid "Convert for Block Editor"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:354
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:36
+msgid "Convert for Classic Editor"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:355
+msgid "Optimizing content…"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:356
+msgid "Please wait while AI processes your content."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:357
+msgid "Optimization complete."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:358
+msgid "An error occurred."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:359
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:78
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:198
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:203
+msgid "There is no content to optimize."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:360
+msgid ""
+"The current content will be optimized for the Classic Editor with AI. Its "
+"structure and markup may be adjusted. Do you want to replace the current "
+"content?"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:361
+msgid ""
+"The current content will be optimized for the Block Editor with AI. Its "
+"structure and markup may be adjusted and converted into appropriate blocks. "
+"Do you want to replace the current content?"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:363
+msgid "The request is invalid."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:365
+msgid ""
+"The current content will be optimized with AI and opened in the Block "
+"Editor. Do you want to continue?"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:366
+msgid "Optimizing content… The Block Editor will open when it is complete."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:367
+msgid "Convert Classic content for Block Editor"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/picot-editor-bridge.php:368
+msgid ""
+"The current Classic Editor content will be optimized with AI and converted "
+"into appropriate blocks, such as paragraphs, headings, and lists. Do you "
+"want to replace the current content?"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:70
+msgid "Picot Editor Bridge Settings"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:71
+msgid "Choose an AI provider and model for optimizing posts and pages."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:73
+msgid "Settings saved."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:81
+msgid "AI connector status"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:94
+msgid "Connected"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:96
+msgid "Not connected"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:103
+msgid "Open AI connector settings"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:106
+msgid ""
+"Connect a provider in Settings → Connectors first. This plugin uses that "
+"connection and does not store API keys."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:111
+msgid "WordPress AI plugin"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:115
+msgid "The official WordPress AI plugin is active."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:128
+msgid ""
+"Required only for Connector Approvals. If the WordPress AI plugin is already "
+"active, no further action is needed."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:133
+msgid "AI connector"
+msgstr ""
+
+#. translators: %s: Provider name
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:143
+#, php-format
+msgid "%s (not connected)"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:157
+msgid ""
+"Select the connected AI provider to use. Only connected providers can be "
+"selected."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:162
+msgid "Optimization model"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:177
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:272
+msgid "No models available. Refresh the model list."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:182
+msgid "Refresh model list"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:186
+msgid ""
+"Select a text model for optimizing. Refresh the list after changing provider "
+"connections."
+msgstr ""
+
+#. translators: %s: Recommended model name
+#. translators: %s: Recommended model name.
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:197
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:226
+#, php-format
+msgid "Recommended model: %s"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:208
+msgid "Common instructions"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:212
+msgid ""
+"These instructions are added to every optimization. Leave blank to use the "
+"default instructions only."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:217
+msgid "Save settings"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:294
+msgid "Fetching..."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:305
+msgid "Done"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:307
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-admin-views.php:311
+msgid "Error"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:43
+msgid "Claude (Anthropic)"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:44
+msgid "Google Gemini"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:45
+msgid "OpenAI"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:114
+msgid ""
+"After connecting AI providers under Settings → Connectors, activate the "
+"official WordPress AI plugin. It is required for Connector Approvals."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:120
+msgid ""
+"After connecting AI providers under Settings → Connectors, install and "
+"activate the official WordPress AI plugin. It is required for Connector "
+"Approvals."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:130
+msgid "Activate WordPress AI plugin"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:133
+msgid "Install WordPress AI plugin"
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:433
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:496
+msgid ""
+"The AI request failed. Check the AI connector settings and the selected "
+"model."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:454
+msgid ""
+"The AI API quota or rate limit was reached. Wait a moment and try again, or "
+"check your plan."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:469
+msgid ""
+"AI authentication failed. Check the API key under Settings → Connectors."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:487
+msgid ""
+"The selected model is not available with this API key. Choose another model "
+"or reconnect the provider under Settings → Connectors."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-ai-client-helper.php:516
+msgid ""
+"WordPress AI Client is not available. Install and configure Claude, Gemini, "
+"or OpenAI under Settings → Connectors."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-client.php:39
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:72
+msgid "Text model is not set. Choose one on the settings screen."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-client.php:46
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:56
+msgid ""
+"The selected AI provider is not connected. Open Settings → Connectors and "
+"connect Claude, Gemini, or OpenAI."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-client.php:77
+msgid ""
+"The selected model does not support text generation. Check the connector "
+"settings."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-client.php:100
+msgid "The AI response format was unexpected."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:47
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:141
+msgid ""
+"No AI provider is connected. Open Settings → Connectors and connect Claude, "
+"Gemini, or OpenAI."
+msgstr ""
+
+#: wp-content/plugins/picot-editor-bridge/includes/class-picot-editor-bridge-rest-handlers.php:161
+msgid ""
+"No text models were found. Check the Claude, Gemini, or OpenAI connector "
+"connection."
+msgstr ""
