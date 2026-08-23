@@ -1,17 +1,17 @@
 /**
- * Picot Editor Bridge - ブロックエディタ用
+ * Picot Editor Converter - ブロックエディタ用
  * aiogemini と同様に右サイドバーの「投稿」タブ内に表示
  */
 (function () {
   "use strict";
 
-  if (window.pebSidebarRegistered) return;
+  if (window.pecSidebarRegistered) return;
   if (
     typeof wp === "undefined" ||
     !wp.plugins ||
     !wp.element ||
     !wp.components ||
-    !window.picotEditorBridge
+    !window.picotEditorConverter
   ) {
     return;
   }
@@ -22,7 +22,7 @@
   if (!PluginDocumentSettingPanel || !wp.blocks || !wp.data) {
     return;
   }
-  window.pebSidebarRegistered = true;
+  window.pecSidebarRegistered = true;
 
   var el = wp.element.createElement;
   var Fragment = wp.element.Fragment;
@@ -83,7 +83,7 @@
   function doRewriteAndApplyBlocks() {
     var content = wp.data.select("core/editor").getEditedPostContent();
     var strings =
-      (window.picotEditorBridge && window.picotEditorBridge.strings) ||
+      (window.picotEditorConverter && window.picotEditorConverter.strings) ||
       {};
     if (!content || !content.trim()) {
       alert(strings.no_content || "");
@@ -95,15 +95,15 @@
       )
     )
       return;
-    var overlay = window.PicotEditorBridgeOverlay;
+    var overlay = window.PicotEditorConverterOverlay;
     if (overlay) {
       overlay.show(strings.processing || "", strings.overlay_submessage || "");
     }
-    fetch(picotEditorBridge.rest_url_review_rewrite, {
+    fetch(picotEditorConverter.rest_url_review_rewrite, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-WP-Nonce": picotEditorBridge.rest_nonce,
+        "X-WP-Nonce": picotEditorConverter.rest_nonce,
       },
       body: JSON.stringify({ content: content, additional_prompt: additionalPrompt }),
     })
@@ -131,23 +131,23 @@
       });
   }
 
-  window.pebOptimizeNow = function () {
+  window.pecOptimizeNow = function () {
     doRewriteAndApplyBlocks();
   };
 
   var strings =
-    (window.picotEditorBridge && window.picotEditorBridge.strings) ||
+    (window.picotEditorConverter && window.picotEditorConverter.strings) ||
     {};
 
   /** 右サイドバーに表示するパネル（aiogemini と同じ PluginDocumentSettingPanel） */
-  var PicotEditorBridgeSidebar = function () {
+  var PicotEditorConverterSidebar = function () {
     return el(
       PluginDocumentSettingPanel,
       {
-        name: "peb-sidebar",
-        title: strings.sidebar_title || "Picot Editor Bridge",
+        name: "pec-sidebar",
+        title: strings.sidebar_title || "Picot Editor Converter",
         icon: "edit",
-        className: "peb-sidebar-panel",
+        className: "pec-sidebar-panel",
       },
       el(
         "div",
@@ -178,25 +178,25 @@
     );
   };
 
-  wp.plugins.registerPlugin("peb-sidebar-plugin", {
-    render: PicotEditorBridgeSidebar,
+  wp.plugins.registerPlugin("pec-sidebar-plugin", {
+    render: PicotEditorConverterSidebar,
   });
 
   var appliedPendingRewrite = false;
   function applyPendingBlockRewrite() {
     if (appliedPendingRewrite) return;
     var urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("peb_convert") !== "1") return;
+    if (urlParams.get("pec_convert") !== "1") return;
     var postId = wp.data.select("core/editor").getCurrentPostId();
     if (!postId) return;
-    var restUrl = picotEditorBridge.rest_url_get_pending_block_rewrite;
+    var restUrl = picotEditorConverter.rest_url_get_pending_block_rewrite;
     if (!restUrl) return;
     appliedPendingRewrite = true;
     var url =
       restUrl + (restUrl.indexOf("?") !== -1 ? "&" : "?") + "post_id=" + postId;
     fetch(url, {
       method: "GET",
-      headers: { "X-WP-Nonce": picotEditorBridge.rest_nonce },
+      headers: { "X-WP-Nonce": picotEditorConverter.rest_nonce },
     })
       .then(function (res) {
         return res.json();
@@ -206,7 +206,7 @@
         var html = data.data.content;
         if (!html || !html.trim()) return;
         applyRewrittenContentAsBlocks(html);
-        urlParams.delete("peb_convert");
+        urlParams.delete("pec_convert");
         var newUrl =
           window.location.pathname +
           (urlParams.toString() ? "?" + urlParams.toString() : "");

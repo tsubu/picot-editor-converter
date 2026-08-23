@@ -1,5 +1,5 @@
-=== Picot Editor Bridge ===
-Contributors: picot
+=== Picot Editor Converter ===
+Contributors: tsubu
 Tags: ai, rewrite, claude, gemini, openai
 Requires at least: 7.0
 Tested up to: 7.1
@@ -12,14 +12,14 @@ Optimize posts and pages for the current editor with your selected AI provider a
 
 == Description ==
 
-Picot Editor Bridge uses the WordPress AI Client to optimize your WordPress posts and pages for the current editor. It improves structure, applies suitable blocks or markup, and corrects minor typographical errors. Connect Claude (Anthropic), Google Gemini, and/or OpenAI under **Settings → Connectors**, then select a model to use for optimization.
+Picot Editor Converter uses the WordPress AI Client to optimize your WordPress posts and pages for the current editor. It improves structure, applies suitable blocks or markup, and corrects minor typographical errors. Connect Claude (Anthropic), Google Gemini, and/or OpenAI under **Settings → Connectors**, then select a model to use for optimization.
 
 == Installation ==
 
-1. Upload the `picot-editor-bridge` folder to the `/wp-content/plugins/` directory.
+1. Upload the `picot-editor-converter` folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the Plugins menu in WordPress.
 3. Go to **Settings → Connectors** and connect Claude, Gemini, and/or OpenAI.
-4. Go to **Settings → Picot Editor Bridge**, refresh the model list, and choose a model.
+4. Go to **Settings → Picot Editor Converter**, refresh the model list, and choose a model.
 
 == Screenshots ==
 
@@ -28,10 +28,10 @@ Picot Editor Bridge uses the WordPress AI Client to optimize your WordPress post
 == Changelog ==
 
 = 1.0.0 =
-* Initial release of Picot Editor Bridge.
+* Initial release of Picot Editor Converter.
 * Supports Claude (Anthropic), Google Gemini, and OpenAI through WordPress AI Client connectors.
 * Optimizes post and page content for the current Block Editor or Classic Editor format.
-* Includes English and Japanese interfaces, common instructions, and per-editor additional instructions.
+* Includes common instructions and per-editor additional instructions.
 
 == Upgrade Notice ==
 

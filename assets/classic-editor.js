@@ -1,5 +1,5 @@
 /**
- * Picot Editor Bridge - クラシックエディタ用
+ * Picot Editor Converter - クラシックエディタ用
  */
 (function ($) {
     'use strict';
@@ -27,20 +27,20 @@
     }
 
     $(document).ready(function () {
-        $('#peb-review-rewrite-btn').on('click', function () {
-            if (!window.picotEditorBridge || !window.picotEditorBridge.rest_url_review_rewrite) {
+        $('#pec-review-rewrite-btn').on('click', function () {
+            if (!window.picotEditorConverter || !window.picotEditorConverter.rest_url_review_rewrite) {
                 return;
             }
             var content = getEditorContent();
-            var additionalPrompt = $('#peb-individual-prompt').val() || '';
-            var strings = (window.picotEditorBridge && window.picotEditorBridge.strings) || {};
+            var additionalPrompt = $('#pec-individual-prompt').val() || '';
+            var strings = (window.picotEditorConverter && window.picotEditorConverter.strings) || {};
             var btnText = strings.classic_convert_btn || '';
             var processing = strings.processing || '';
             var successMsg = strings.success || '';
             var errorMsg = strings.error || '';
             var noContent = strings.no_content || '';
             var confirmMsg = strings.confirm_optimization || '';
-            var overlay = window.PicotEditorBridgeOverlay;
+            var overlay = window.PicotEditorConverterOverlay;
 
             if (!content || !content.trim()) {
                 alert(noContent);
@@ -51,7 +51,7 @@
             }
 
             var $btn = $(this);
-            var $status = $('#peb-status');
+            var $status = $('#pec-status');
             $btn.prop('disabled', true).text(processing);
             $status.show().css('color', '#666').text(processing);
             if (overlay) {
@@ -59,12 +59,12 @@
             }
 
             $.ajax({
-                url: picotEditorBridge.rest_url_review_rewrite,
+                url: picotEditorConverter.rest_url_review_rewrite,
                 type: 'POST',
                 contentType: 'application/json',
                 data: JSON.stringify({ content: content, additional_prompt: additionalPrompt }),
                 beforeSend: function (xhr) {
-                    xhr.setRequestHeader('X-WP-Nonce', picotEditorBridge.rest_nonce);
+                    xhr.setRequestHeader('X-WP-Nonce', picotEditorConverter.rest_nonce);
                     xhr.setRequestHeader('Content-Type', 'application/json');
                 },
                 success: function (response) {

@@ -2,7 +2,7 @@
 /**
  * WordPress AI Client helpers (Claude / Gemini / OpenAI).
  *
- * @package Picot_Editor_Bridge
+ * @package Picot_Editor_Converter
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,7 +14,7 @@ use WordPress\AiClient\AiClient;
 /**
  * Shared helpers for the WordPress AI Client API.
  */
-class Picot_Editor_Bridge_Ai_Client_Helper {
+class Picot_Editor_Converter_Ai_Client_Helper {
 
 	public const PROVIDER_ANTHROPIC = 'anthropic';
 	public const PROVIDER_GOOGLE    = 'google';
@@ -40,9 +40,9 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 	 */
 	public static function provider_labels() {
 		return array(
-			self::PROVIDER_ANTHROPIC => __( 'Claude (Anthropic)', 'picot-editor-bridge' ),
-			self::PROVIDER_GOOGLE    => __( 'Google Gemini', 'picot-editor-bridge' ),
-			self::PROVIDER_OPENAI    => __( 'OpenAI', 'picot-editor-bridge' ),
+			self::PROVIDER_ANTHROPIC => __( 'Claude (Anthropic)', 'picot-editor-converter' ),
+			self::PROVIDER_GOOGLE    => __( 'Google Gemini', 'picot-editor-converter' ),
+			self::PROVIDER_OPENAI    => __( 'OpenAI', 'picot-editor-converter' ),
 		);
 	}
 
@@ -112,13 +112,13 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 		if ( self::is_ai_plugin_installed() ) {
 			return __(
 				'After connecting AI providers under Settings → Connectors, activate the official WordPress AI plugin. It is required for Connector Approvals.',
-				'picot-editor-bridge'
+				'picot-editor-converter'
 			);
 		}
 
 		return __(
 			'After connecting AI providers under Settings → Connectors, install and activate the official WordPress AI plugin. It is required for Connector Approvals.',
-			'picot-editor-bridge'
+			'picot-editor-converter'
 		);
 	}
 
@@ -127,10 +127,10 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 	 */
 	public static function get_ai_plugin_action_label() {
 		if ( self::is_ai_plugin_installed() ) {
-			return __( 'Activate WordPress AI plugin', 'picot-editor-bridge' );
+			return __( 'Activate WordPress AI plugin', 'picot-editor-converter' );
 		}
 
-		return __( 'Install WordPress AI plugin', 'picot-editor-bridge' );
+		return __( 'Install WordPress AI plugin', 'picot-editor-converter' );
 	}
 
 	/**
@@ -336,13 +336,13 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 	 * @return string
 	 */
 	public static function get_selected_provider() {
-		$saved = self::sanitize_provider( get_option( 'picot_editor_bridge_provider', '' ) );
+		$saved = self::sanitize_provider( get_option( 'picot_editor_converter_provider', '' ) );
 		if ( '' !== $saved && self::is_provider_configured( $saved ) ) {
 			return $saved;
 		}
 
 		$model              = self::normalize_model_spec(
-			get_option( 'picot_editor_bridge_model', self::get_default_model_spec() )
+			get_option( 'picot_editor_converter_model', self::get_default_model_spec() )
 		);
 		list($from_model, ) = self::parse_model_spec( $model );
 		if ( '' !== $from_model && self::is_provider_configured( $from_model ) ) {
@@ -431,7 +431,7 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 		if ( '' === $raw ) {
 			return esc_html__(
 				'The AI request failed. Check the AI connector settings and the selected model.',
-				'picot-editor-bridge'
+				'picot-editor-converter'
 			);
 		}
 
@@ -452,7 +452,7 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 		) {
 			$message = __(
 				'The AI API quota or rate limit was reached. Wait a moment and try again, or check your plan.',
-				'picot-editor-bridge'
+				'picot-editor-converter'
 			);
 		} elseif (
 			strpos( $lower, 'api key' ) !== false
@@ -467,7 +467,7 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 		) {
 			$message = __(
 				'AI authentication failed. Check the API key under Settings → Connectors.',
-				'picot-editor-bridge'
+				'picot-editor-converter'
 			);
 		} elseif (
 			strpos( $lower, 'not found' ) !== false
@@ -485,7 +485,7 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 		) {
 			$message = __(
 				'The selected model is not available with this API key. Choose another model or reconnect the provider under Settings → Connectors.',
-				'picot-editor-bridge'
+				'picot-editor-converter'
 			);
 		} elseif (
 			preg_match( '/\b(error|exception|failed|denied|invalid|status|code|googleapis|rpc)\b/i', $raw )
@@ -494,7 +494,7 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 		) {
 			$message = __(
 				'The AI request failed. Check the AI connector settings and the selected model.',
-				'picot-editor-bridge'
+				'picot-editor-converter'
 			);
 		} else {
 			$matched = false;
@@ -514,7 +514,7 @@ class Picot_Editor_Bridge_Ai_Client_Helper {
 	public static function unavailable_message() {
 		return __(
 			'WordPress AI Client is not available. Install and configure Claude, Gemini, or OpenAI under Settings → Connectors.',
-			'picot-editor-bridge'
+			'picot-editor-converter'
 		);
 	}
 }

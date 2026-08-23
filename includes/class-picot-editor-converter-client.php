@@ -2,7 +2,7 @@
 /**
  * AI content optimization client via WordPress AI Client (Claude / Gemini / OpenAI).
  *
- * @package Picot_Editor_Bridge
+ * @package Picot_Editor_Converter
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,7 +14,7 @@ use WordPress\AiClient\Providers\Http\DTO\RequestOptions;
 /**
  * Reviews and rewrites article HTML using the selected connector model.
  */
-class Picot_Editor_Bridge_Client {
+class Picot_Editor_Converter_Client {
 
 	/**
 	 * Review content and return rewritten semantic HTML.
@@ -25,25 +25,25 @@ class Picot_Editor_Bridge_Client {
 	 * @return array{content: string}|WP_Error
 	 */
 	public static function review_rewrite_with_html( $content, $model_spec, $additional_prompt = '' ) {
-		if ( ! Picot_Editor_Bridge_Ai_Client_Helper::is_ready() ) {
+		if ( ! Picot_Editor_Converter_Ai_Client_Helper::is_ready() ) {
 			return new WP_Error(
 				'ai_unavailable',
-				Picot_Editor_Bridge_Ai_Client_Helper::readiness_error_message()
+				Picot_Editor_Converter_Ai_Client_Helper::readiness_error_message()
 			);
 		}
 
-		list($provider, $model_id) = Picot_Editor_Bridge_Ai_Client_Helper::parse_model_spec( $model_spec );
+		list($provider, $model_id) = Picot_Editor_Converter_Ai_Client_Helper::parse_model_spec( $model_spec );
 		if ( '' === $provider || '' === $model_id ) {
 			return new WP_Error(
 				'missing_model',
-				__( 'Text model is not set. Choose one on the settings screen.', 'picot-editor-bridge' )
+				__( 'Text model is not set. Choose one on the settings screen.', 'picot-editor-converter' )
 			);
 		}
 
-		if ( ! Picot_Editor_Bridge_Ai_Client_Helper::is_provider_configured( $provider ) ) {
+		if ( ! Picot_Editor_Converter_Ai_Client_Helper::is_provider_configured( $provider ) ) {
 			return new WP_Error(
 				'provider_not_configured',
-				__( 'The selected AI provider is not connected. Open Settings → Connectors and connect Claude, Gemini, or OpenAI.', 'picot-editor-bridge' )
+				__( 'The selected AI provider is not connected. Open Settings → Connectors and connect Claude, Gemini, or OpenAI.', 'picot-editor-converter' )
 			);
 		}
 
@@ -55,13 +55,13 @@ class Picot_Editor_Bridge_Client {
 		$prompt .= "\n\n---\n\n" . $content;
 
 		$request_options = new RequestOptions();
-		$request_options->setTimeout( (float) PICOT_EDITOR_BRIDGE_API_TIMEOUT );
+		$request_options->setTimeout( (float) PICOT_EDITOR_CONVERTER_API_TIMEOUT );
 
-		$builder = Picot_Editor_Bridge_Ai_Client_Helper::create_prompt_builder( $prompt );
+		$builder = Picot_Editor_Converter_Ai_Client_Helper::create_prompt_builder( $prompt );
 		if ( ! $builder ) {
 			return new WP_Error(
 				'ai_unavailable',
-				Picot_Editor_Bridge_Ai_Client_Helper::readiness_error_message()
+				Picot_Editor_Converter_Ai_Client_Helper::readiness_error_message()
 			);
 		}
 
@@ -74,7 +74,7 @@ class Picot_Editor_Bridge_Client {
 		if ( ! $builder->is_supported_for_text_generation() ) {
 			return new WP_Error(
 				'unsupported_model',
-				__( 'The selected model does not support text generation. Check the connector settings.', 'picot-editor-bridge' )
+				__( 'The selected model does not support text generation. Check the connector settings.', 'picot-editor-converter' )
 			);
 		}
 
@@ -83,7 +83,7 @@ class Picot_Editor_Bridge_Client {
 			if ( is_wp_error( $result ) ) {
 				return new WP_Error(
 					$result->get_error_code(),
-					Picot_Editor_Bridge_Ai_Client_Helper::localize_api_error_message( $result->get_error_message() ),
+					Picot_Editor_Converter_Ai_Client_Helper::localize_api_error_message( $result->get_error_message() ),
 					$result->get_error_data()
 				);
 			}
@@ -97,7 +97,7 @@ class Picot_Editor_Bridge_Client {
 			if ( trim( $text ) === '' ) {
 				return new WP_Error(
 					'api_error',
-					__( 'The AI response format was unexpected.', 'picot-editor-bridge' )
+					__( 'The AI response format was unexpected.', 'picot-editor-converter' )
 				);
 			}
 
@@ -105,7 +105,7 @@ class Picot_Editor_Bridge_Client {
 		} catch ( Throwable $e ) {
 			return new WP_Error(
 				'api_error',
-				Picot_Editor_Bridge_Ai_Client_Helper::localize_api_error_message( $e->getMessage() )
+				Picot_Editor_Converter_Ai_Client_Helper::localize_api_error_message( $e->getMessage() )
 			);
 		}
 	}

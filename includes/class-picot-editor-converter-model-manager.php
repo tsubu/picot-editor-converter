@@ -2,7 +2,7 @@
 /**
  * Model Manager — list text models from Claude / Gemini / OpenAI connectors.
  *
- * @package Picot_Editor_Bridge
+ * @package Picot_Editor_Converter
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -16,7 +16,7 @@ use WordPress\AiClient\Providers\Models\Enums\CapabilityEnum;
 /**
  * Discovers text-generation models from configured AI connectors.
  */
-class Picot_Editor_Bridge_Model_Manager {
+class Picot_Editor_Converter_Model_Manager {
 
 	/**
 	 * List text-generation models from all configured supported providers.
@@ -26,13 +26,13 @@ class Picot_Editor_Bridge_Model_Manager {
 	 */
 	public function list_models() {
 		if (
-			! Picot_Editor_Bridge_Ai_Client_Helper::is_available()
+			! Picot_Editor_Converter_Ai_Client_Helper::is_available()
 			|| ! class_exists( AiClient::class )
 		) {
 			return array();
 		}
 
-		$configured = Picot_Editor_Bridge_Ai_Client_Helper::get_configured_providers();
+		$configured = Picot_Editor_Converter_Ai_Client_Helper::get_configured_providers();
 		if ( array() === $configured ) {
 			return array();
 		}
@@ -62,7 +62,7 @@ class Picot_Editor_Bridge_Model_Manager {
 					continue;
 				}
 
-				$spec     = Picot_Editor_Bridge_Ai_Client_Helper::format_model_spec( $provider, $model_id );
+				$spec     = Picot_Editor_Converter_Ai_Client_Helper::format_model_spec( $provider, $model_id );
 				$models[] = array(
 					'id'       => $spec,
 					'name'     => $name . ' (' . $provider . '/' . $model_id . ')',
@@ -72,7 +72,7 @@ class Picot_Editor_Bridge_Model_Manager {
 		}
 
 		if ( array() === $models && array() !== $errors ) {
-			$message = Picot_Editor_Bridge_Ai_Client_Helper::localize_api_error_message( implode( '; ', $errors ) );
+			$message = Picot_Editor_Converter_Ai_Client_Helper::localize_api_error_message( implode( '; ', $errors ) );
             // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- This message is returned to the REST handler, not rendered here.
 			throw new Exception( $message );
 		}
@@ -103,7 +103,7 @@ class Picot_Editor_Bridge_Model_Manager {
 	 * @return array<string, string>
 	 */
 	public static function get_stored_models() {
-		$models = get_option( 'picot_editor_bridge_available_models', array() );
+		$models = get_option( 'picot_editor_converter_available_models', array() );
 		if ( ! is_array( $models ) || array() === $models ) {
 			return array();
 		}
@@ -111,7 +111,7 @@ class Picot_Editor_Bridge_Model_Manager {
 		$first = reset( $models );
 		// Legacy Google Models API shape: list of arrays with "name" / "displayName".
 		if ( is_array( $first ) ) {
-			delete_option( 'picot_editor_bridge_available_models' );
+			delete_option( 'picot_editor_converter_available_models' );
 			return array();
 		}
 
@@ -134,7 +134,7 @@ class Picot_Editor_Bridge_Model_Manager {
 	 * @return array<string, string>
 	 */
 	public static function filter_models_by_provider( array $models, $provider ) {
-		$provider = Picot_Editor_Bridge_Ai_Client_Helper::sanitize_provider( $provider );
+		$provider = Picot_Editor_Converter_Ai_Client_Helper::sanitize_provider( $provider );
 		if ( '' === $provider || array() === $models ) {
 			return array();
 		}

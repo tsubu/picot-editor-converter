@@ -2,7 +2,7 @@
 /**
  * Legacy slug migration helpers.
  *
- * @package Picot_Editor_Bridge
+ * @package Picot_Editor_Converter
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -10,9 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Migrate data from previous slugs to picot-editor-bridge.
+ * Migrate data from previous slugs to picot-editor-converter.
  */
-class Picot_Editor_Bridge_Legacy_Migration {
+class Picot_Editor_Converter_Legacy_Migration {
 
 	/**
 	 * Option suffixes shared across slugs.
@@ -20,24 +20,25 @@ class Picot_Editor_Bridge_Legacy_Migration {
 	 * @return array<int, string>
 	 */
 	private static function option_suffixes() {
-		return array( 'api_key', 'provider', 'model', 'available_models' );
+		return array( 'api_key', 'provider', 'model', 'available_models', 'common_prompt' );
 	}
 
 	/**
 	 * @return void
 	 */
 	public static function maybe_migrate() {
-		if ( get_option( 'peb_legacy_migrated', false ) ) {
+		if ( get_option( 'pec_legacy_migrated', false ) ) {
 			return;
 		}
 
 		$legacy_prefixes = array(
+			'picot_editor_bridge_',
 			'picot_web_standards_ai_rewrite_',
 			'web_standards_ai_rewrite_',
 		);
 
 		foreach ( self::option_suffixes() as $suffix ) {
-			$new_key   = 'picot_editor_bridge_' . $suffix;
+			$new_key   = 'picot_editor_converter_' . $suffix;
 			$new_value = get_option( $new_key, null );
 
 			foreach ( $legacy_prefixes as $prefix ) {
@@ -57,8 +58,9 @@ class Picot_Editor_Bridge_Legacy_Migration {
 			}
 		}
 
+		delete_option( 'peb_legacy_migrated' );
 		delete_option( 'pwsar_legacy_migrated' );
-		update_option( 'peb_legacy_migrated', '1', false );
+		update_option( 'pec_legacy_migrated', '1', false );
 	}
 
 	/**
@@ -67,6 +69,7 @@ class Picot_Editor_Bridge_Legacy_Migration {
 	 */
 	public static function get_pending_block_rewrite( $post_id ) {
 		$keys = array(
+			'_pec_pending_block_rewrite',
 			'_peb_pending_block_rewrite',
 			'_pwsar_pending_block_rewrite',
 			'_wsar_pending_block_rewrite',
@@ -82,7 +85,7 @@ class Picot_Editor_Bridge_Legacy_Migration {
 		}
 
 		if ( '' !== $content ) {
-			update_post_meta( $post_id, '_peb_pending_block_rewrite', $content );
+			update_post_meta( $post_id, '_pec_pending_block_rewrite', $content );
 		}
 
 		return $content;

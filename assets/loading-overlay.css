@@ -1,4 +1,4 @@
-.picot-editor-bridge-overlay {
+.picot-editor-converter-overlay {
   position: fixed;
   z-index: 1000000;
   inset: 0;
@@ -15,71 +15,71 @@
   transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
-.picot-editor-bridge-overlay.is-active {
+.picot-editor-converter-overlay.is-active {
   opacity: 1;
   visibility: visible;
 }
 
-.picot-editor-bridge-is-locked {
+.picot-editor-converter-is-locked {
   overflow: hidden;
 }
 
-.picot-editor-bridge-spinner {
+.picot-editor-converter-spinner {
   position: relative;
   width: 76px;
   height: 76px;
   margin-bottom: 28px;
 }
 
-.picot-editor-bridge-spinner span {
+.picot-editor-converter-spinner span {
   position: absolute;
   display: block;
   border: 4px solid transparent;
   border-radius: 50%;
 }
 
-.picot-editor-bridge-spinner-outer {
+.picot-editor-converter-spinner-outer {
   inset: 0;
   border-top-color: #3b82f6 !important;
-  animation: picot-editor-bridge-spin 1.5s linear infinite;
+  animation: picot-editor-converter-spin 1.5s linear infinite;
 }
 
-.picot-editor-bridge-spinner-inner {
+.picot-editor-converter-spinner-inner {
   inset: 12px;
   border-top-color: #60a5fa !important;
-  animation: picot-editor-bridge-spin-reverse 1s linear infinite;
+  animation: picot-editor-converter-spin-reverse 1s linear infinite;
 }
 
-.picot-editor-bridge-spinner-center {
+.picot-editor-converter-spinner-center {
   inset: 28px;
   background: #3b82f6;
   box-shadow: 0 0 18px #3b82f6;
-  animation: picot-editor-bridge-pulse 2s ease-in-out infinite;
+  animation: picot-editor-converter-pulse 2s ease-in-out infinite;
 }
 
-.picot-editor-bridge-overlay-title {
+.picot-editor-converter-overlay-title {
   margin-bottom: 10px;
   font-size: 24px;
   font-weight: 600;
   text-align: center;
 }
 
-.picot-editor-bridge-overlay-detail {
+.picot-editor-converter-overlay-detail {
   color: rgba(255, 255, 255, 0.72);
   font-size: 14px;
   text-align: center;
 }
 
-@keyframes picot-editor-bridge-spin {
+@keyframes picot-editor-converter-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-@keyframes picot-editor-bridge-spin-reverse {
+@keyframes picot-editor-converter-spin-reverse {
   from { transform: rotate(360deg); }
   to { transform: rotate(0deg); }
 
-@keyframes picot-editor-bridge-pulse {
+@keyframes picot-editor-converter-pulse {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.2); opacity: 0.7; }
 }
