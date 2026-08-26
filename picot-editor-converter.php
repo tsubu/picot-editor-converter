@@ -5,7 +5,7 @@
  * Plugin Name: Picot Editor Converter
  * Plugin URI: https://github.com/tsubu/picot-editor-converter
  * Description: Reviews posts and pages and adapts them to the current editor format, applying AI-powered blocks, markup, structure optimization, and fine-grained proofreading.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: PICOT
  * Author URI: https://picot.tokyo/aio/
  * License: GPL v2 or later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PICOT_EDITOR_CONVERTER_VERSION', '1.0.0' );
+define( 'PICOT_EDITOR_CONVERTER_VERSION', '1.0.1' );
 define( 'PICOT_EDITOR_CONVERTER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'PICOT_EDITOR_CONVERTER_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PICOT_EDITOR_CONVERTER_API_TIMEOUT', 90 );
@@ -127,10 +127,9 @@ class Picot_Editor_Converter {
 			}
 
 			if ( isset( $_POST['picot_editor_converter_common_prompt'] ) ) {
-				update_option(
-					'picot_editor_converter_common_prompt',
-					sanitize_textarea_field( wp_unslash( $_POST['picot_editor_converter_common_prompt'] ) )
-				);
+				$common_prompt = sanitize_textarea_field( wp_unslash( $_POST['picot_editor_converter_common_prompt'] ) );
+				$common_prompt = function_exists( 'mb_substr' ) ? mb_substr( $common_prompt, 0, 4000 ) : substr( $common_prompt, 0, 4000 );
+				update_option( 'picot_editor_converter_common_prompt', $common_prompt );
 			}
 
 			// Drop legacy API key if still present.
@@ -232,7 +231,7 @@ class Picot_Editor_Converter {
 						'required'    => false,
 					),
 					'additional_prompt' => array(
-						'description' => __( 'Additional instructions for this optimization', 'picot-editor-converter' ),
+						'description' => __( 'Individual prompt for this conversion only', 'picot-editor-converter' ),
 						'type'        => 'string',
 						'required'    => false,
 					),
@@ -375,26 +374,27 @@ class Picot_Editor_Converter {
 			'rest_url_get_pending_block_rewrite' => rest_url( 'picot-editor-converter/v1/get-pending-block-rewrite' ),
 			'rest_nonce'                         => wp_create_nonce( 'wp_rest' ),
 			'strings'                            => array(
-				'sidebar_title'              => __( 'Picot Editor Converter', 'picot-editor-converter' ),
-				'sidebar_description'        => __( 'Optimizes the editor content with AI for the current editor. It also optimizes the structure and corrects minor typographical errors.', 'picot-editor-converter' ),
-				'individual_prompt_label'    => __( 'Additional instructions', 'picot-editor-converter' ),
-				'individual_prompt_help'     => __( 'Use this only for the current optimization. It is not saved.', 'picot-editor-converter' ),
-				'block_convert_btn'          => __( 'Convert for Block Editor', 'picot-editor-converter' ),
-				'classic_convert_btn'        => __( 'Convert for Classic Editor', 'picot-editor-converter' ),
-				'processing'                 => __( 'Optimizing content…', 'picot-editor-converter' ),
-				'overlay_submessage'         => __( 'Please wait while AI processes your content.', 'picot-editor-converter' ),
-				'success'                    => __( 'Optimization complete.', 'picot-editor-converter' ),
-				'error'                      => __( 'An error occurred.', 'picot-editor-converter' ),
-				'no_content'                 => __( 'There is no content to optimize.', 'picot-editor-converter' ),
-				'confirm_optimization'       => __( 'The current content will be optimized for the Classic Editor with AI. Its structure and markup may be adjusted. Do you want to replace the current content?', 'picot-editor-converter' ),
-				'block_confirm_optimization' => __( 'The current content will be optimized for the Block Editor with AI. Its structure and markup may be adjusted and converted into appropriate blocks. Do you want to replace the current content?', 'picot-editor-converter' ),
-				'error_permission'           => __( 'You do not have permission to do this.', 'picot-editor-converter' ),
-				'error_bad_request'          => __( 'The request is invalid.', 'picot-editor-converter' ),
-				'to_block_btn'               => __( 'Convert for Block Editor', 'picot-editor-converter' ),
-				'to_block_confirm'           => __( 'The current content will be optimized with AI and opened in the Block Editor. Do you want to continue?', 'picot-editor-converter' ),
-				'to_block_processing'        => __( 'Optimizing content… The Block Editor will open when it is complete.', 'picot-editor-converter' ),
-				'classic_to_blocks_btn'      => __( 'Convert Classic content for Block Editor', 'picot-editor-converter' ),
-				'classic_to_blocks_confirm'  => __( 'The current Classic Editor content will be optimized with AI and converted into appropriate blocks, such as paragraphs, headings, and lists. Do you want to replace the current content?', 'picot-editor-converter' ),
+				'sidebar_title'                   => __( 'Picot Editor Converter', 'picot-editor-converter' ),
+				'sidebar_description'             => __( 'Optimizes the editor content with AI for the current editor. It also optimizes the structure and corrects minor typographical errors.', 'picot-editor-converter' ),
+				'individual_prompt_label'         => __( 'Individual prompt', 'picot-editor-converter' ),
+				'individual_prompt_help'          => __( 'Used only for this conversion. It is not saved.', 'picot-editor-converter' ),
+				'individual_prompt_placeholder'   => __( 'Optional instructions for this conversion only', 'picot-editor-converter' ),
+				'block_convert_btn'               => __( 'Convert for Block Editor', 'picot-editor-converter' ),
+				'classic_convert_btn'             => __( 'Convert for Classic Editor', 'picot-editor-converter' ),
+				'processing'                      => __( 'Optimizing content…', 'picot-editor-converter' ),
+				'overlay_submessage'              => __( 'Please wait while AI processes your content.', 'picot-editor-converter' ),
+				'success'                         => __( 'Optimization complete.', 'picot-editor-converter' ),
+				'error'                           => __( 'An error occurred.', 'picot-editor-converter' ),
+				'no_content'                      => __( 'There is no content to optimize.', 'picot-editor-converter' ),
+				'confirm_optimization'            => __( 'The current content will be optimized for the Classic Editor with AI. Its structure and markup may be adjusted. Do you want to replace the current content?', 'picot-editor-converter' ),
+				'block_confirm_optimization'      => __( 'The current content will be optimized for the Block Editor with AI. Its structure and markup may be adjusted and converted into appropriate blocks. Do you want to replace the current content?', 'picot-editor-converter' ),
+				'error_permission'                => __( 'You do not have permission to do this.', 'picot-editor-converter' ),
+				'error_bad_request'               => __( 'The request is invalid.', 'picot-editor-converter' ),
+				'to_block_btn'                    => __( 'Convert for Block Editor', 'picot-editor-converter' ),
+				'to_block_confirm'                => __( 'The current content will be optimized with AI and opened in the Block Editor. Do you want to continue?', 'picot-editor-converter' ),
+				'to_block_processing'             => __( 'Optimizing content… The Block Editor will open when it is complete.', 'picot-editor-converter' ),
+				'classic_to_blocks_btn'           => __( 'Convert Classic content for Block Editor', 'picot-editor-converter' ),
+				'classic_to_blocks_confirm'       => __( 'The current Classic Editor content will be optimized with AI and converted into appropriate blocks, such as paragraphs, headings, and lists. Do you want to replace the current content?', 'picot-editor-converter' ),
 			),
 		);
 	}

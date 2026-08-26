@@ -50,7 +50,7 @@ class Picot_Editor_Converter_Client {
 		$system_instruction = self::get_system_instruction();
 		$prompt             = $system_instruction;
 		if ( '' !== trim( $additional_prompt ) ) {
-			$prompt .= "\n\n---\n\nAdditional instructions from the site and editor:\n" . $additional_prompt;
+			$prompt .= "\n\n---\n\nFollow these extra instructions from the site settings and editor screen:\n" . $additional_prompt;
 		}
 		$prompt .= "\n\n---\n\n" . $content;
 

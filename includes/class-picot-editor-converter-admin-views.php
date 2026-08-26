@@ -27,9 +27,9 @@ class Picot_Editor_Converter_Admin_Views {
 				<?php esc_html_e( 'Optimizes the editor content with AI for the current editor. It also optimizes the structure and corrects minor typographical errors.', 'picot-editor-converter' ); ?>
 			</p>
 			<p>
-				<label for="pec-individual-prompt"><strong><?php esc_html_e( 'Additional instructions', 'picot-editor-converter' ); ?></strong></label>
-				<textarea id="pec-individual-prompt" class="widefat" rows="4"></textarea>
-				<span class="description"><?php esc_html_e( 'Use this only for the current optimization. It is not saved.', 'picot-editor-converter' ); ?></span>
+				<label for="pec-individual-prompt"><strong><?php esc_html_e( 'Individual prompt', 'picot-editor-converter' ); ?></strong></label>
+				<textarea id="pec-individual-prompt" class="widefat" rows="4" placeholder="<?php echo esc_attr__( 'Optional instructions for this conversion only', 'picot-editor-converter' ); ?>"></textarea>
+				<span class="description"><?php esc_html_e( 'Used only for this conversion. It is not saved.', 'picot-editor-converter' ); ?></span>
 			</p>
 			<p>
 				<button type="button" class="button button-primary button-large" id="pec-review-rewrite-btn" style="width:100%;">
@@ -205,11 +205,11 @@ class Picot_Editor_Converter_Admin_Views {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="pec_common_prompt"><?php esc_html_e( 'Common instructions', 'picot-editor-converter' ); ?></label></th>
+						<th scope="row"><label for="pec_common_prompt"><?php esc_html_e( 'Common prompt', 'picot-editor-converter' ); ?></label></th>
 						<td>
-							<textarea name="picot_editor_converter_common_prompt" id="pec_common_prompt" class="large-text" rows="6"><?php echo esc_textarea( $common_prompt ); ?></textarea>
+							<textarea name="picot_editor_converter_common_prompt" id="pec_common_prompt" class="large-text" rows="8" placeholder="<?php echo esc_attr__( 'Optional site-wide instructions for every conversion', 'picot-editor-converter' ); ?>"><?php echo esc_textarea( $common_prompt ); ?></textarea>
 							<p class="description">
-								<?php esc_html_e( 'These instructions are added to every optimization. Leave blank to use the default instructions only.', 'picot-editor-converter' ); ?>
+								<?php esc_html_e( 'Applied to every conversion in the Block Editor and Classic Editor. Leave blank to use only the built-in instructions. An individual prompt on the editor screen can add more instructions for a single conversion.', 'picot-editor-converter' ); ?>
 							</p>
 						</td>
 					</tr>

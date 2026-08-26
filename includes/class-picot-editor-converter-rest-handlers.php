@@ -78,14 +78,17 @@ class Picot_Editor_Converter_REST_Handlers {
 			return new WP_Error( 'missing_content', __( 'There is no content to optimize.', 'picot-editor-converter' ), array( 'status' => 400 ) );
 		}
 
-		$prompts = array_filter(
-			array(
-				self::sanitize_additional_prompt( get_option( 'picot_editor_converter_common_prompt', '' ) ),
-				self::sanitize_additional_prompt( $individual_prompt ),
-			)
-		);
+		$common_prompt     = self::sanitize_additional_prompt( get_option( 'picot_editor_converter_common_prompt', '' ) );
+		$individual_prompt = self::sanitize_additional_prompt( $individual_prompt );
+		$prompt_parts      = array();
+		if ( '' !== $common_prompt ) {
+			$prompt_parts[] = "Common prompt:\n" . $common_prompt;
+		}
+		if ( '' !== $individual_prompt ) {
+			$prompt_parts[] = "Individual prompt:\n" . $individual_prompt;
+		}
 
-		$result = Picot_Editor_Converter_Client::review_rewrite_with_html( $content, $model_id, implode( "\n\n", $prompts ) );
+		$result = Picot_Editor_Converter_Client::review_rewrite_with_html( $content, $model_id, implode( "\n\n", $prompt_parts ) );
 		if ( is_wp_error( $result ) ) {
 			$data = $result->get_error_data();
 			if ( ! is_array( $data ) ) {

@@ -1,6 +1,6 @@
 /**
  * Picot Editor Converter - ブロックエディタ用
- * aiogemini と同様に右サイドバーの「投稿」タブ内に表示
+ * 右サイドバーの「投稿」タブ内に表示
  */
 (function () {
   "use strict";
@@ -25,15 +25,12 @@
   window.pecSidebarRegistered = true;
 
   var el = wp.element.createElement;
-  var Fragment = wp.element.Fragment;
+  var useState = wp.element.useState;
   var Button = wp.components.Button;
   var TextareaControl = wp.components.TextareaControl;
-  var additionalPrompt = "";
 
   /**
    * HTML を段落・見出し・リスト等の適切なブロックに変換する。
-   * wp.blocks.rawHandler（または core/freeform.rawHandler）を使用し、
-   * カスタムHTML 1つにせずブロック列で返す。
    */
   function htmlToBlocks(html) {
     if (!html || !html.trim()) return null;
@@ -60,8 +57,7 @@
   }
 
   /**
-   * 最適化済み HTML を常に適切なブロックに変換して本文を置き換える。
-   * 本文の最適化・クラシック本文のブロック化・保留済み結果の適用で共通利用。
+   * 最適化済み HTML を適切なブロックに変換して本文を置き換える。
    */
   function applyRewrittenContentAsBlocks(html) {
     var dispatch = wp.data.dispatch("core/block-editor");
@@ -77,10 +73,11 @@
   }
 
   /**
-   * 現在の本文をAIで最適化し、結果を段落・見出し・リスト等のブロックに変換して反映する。
-   * 本文の最適化・クラシック本文のブロック化の両方で使用。
+   * 現在の本文を AI で最適化し、ブロックへ反映する。
+   *
+   * @param {string} individualPrompt Editor-only prompt for this conversion.
    */
-  function doRewriteAndApplyBlocks() {
+  function doRewriteAndApplyBlocks(individualPrompt) {
     var content = wp.data.select("core/editor").getEditedPostContent();
     var strings =
       (window.picotEditorConverter && window.picotEditorConverter.strings) ||
@@ -89,12 +86,9 @@
       alert(strings.no_content || "");
       return;
     }
-    if (
-      !confirm(
-        strings.block_confirm_optimization || "",
-      )
-    )
+    if (!confirm(strings.block_confirm_optimization || "")) {
       return;
+    }
     var overlay = window.PicotEditorConverterOverlay;
     if (overlay) {
       overlay.show(strings.processing || "", strings.overlay_submessage || "");
@@ -105,7 +99,10 @@
         "Content-Type": "application/json",
         "X-WP-Nonce": picotEditorConverter.rest_nonce,
       },
-      body: JSON.stringify({ content: content, additional_prompt: additionalPrompt }),
+      body: JSON.stringify({
+        content: content,
+        additional_prompt: individualPrompt || "",
+      }),
     })
       .then(function (res) {
         return res.json().then(function (data) {
@@ -113,11 +110,19 @@
         });
       })
       .then(function (result) {
-        if (result.ok && result.data.success && result.data.data && result.data.data.content) {
+        if (
+          result.ok &&
+          result.data.success &&
+          result.data.data &&
+          result.data.data.content
+        ) {
           applyRewrittenContentAsBlocks(result.data.data.content);
           alert(strings.success || "");
         } else {
-          var msg = (result.data && result.data.message) ? result.data.message : (strings.error || "");
+          var msg =
+            result.data && result.data.message
+              ? result.data.message
+              : strings.error || "";
           alert(msg);
         }
       })
@@ -131,16 +136,16 @@
       });
   }
 
-  window.pecOptimizeNow = function () {
-    doRewriteAndApplyBlocks();
-  };
-
   var strings =
     (window.picotEditorConverter && window.picotEditorConverter.strings) ||
     {};
 
-  /** 右サイドバーに表示するパネル（aiogemini と同じ PluginDocumentSettingPanel） */
+  /** 右サイドバーに表示するパネル */
   var PicotEditorConverterSidebar = function () {
+    var promptState = useState("");
+    var individualPrompt = promptState[0];
+    var setIndividualPrompt = promptState[1];
+
     return el(
       PluginDocumentSettingPanel,
       {
@@ -158,10 +163,13 @@
           strings.sidebar_description || "",
         ),
         el(TextareaControl, {
-          label: strings.individual_prompt_label || "",
+          label: strings.individual_prompt_label || "Individual prompt",
           help: strings.individual_prompt_help || "",
+          placeholder: strings.individual_prompt_placeholder || "",
+          value: individualPrompt,
+          rows: 4,
           onChange: function (value) {
-            additionalPrompt = value;
+            setIndividualPrompt(value || "");
           },
         }),
         el(
@@ -170,7 +178,9 @@
             isPrimary: true,
             isLarge: true,
             style: { width: "100%", justifyContent: "center" },
-            onClick: doRewriteAndApplyBlocks,
+            onClick: function () {
+              doRewriteAndApplyBlocks(individualPrompt);
+            },
           },
           strings.block_convert_btn || "",
         ),
@@ -181,6 +191,10 @@
   wp.plugins.registerPlugin("pec-sidebar-plugin", {
     render: PicotEditorConverterSidebar,
   });
+
+  window.pecOptimizeNow = function () {
+    doRewriteAndApplyBlocks("");
+  };
 
   var appliedPendingRewrite = false;
   function applyPendingBlockRewrite() {

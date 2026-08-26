@@ -4,7 +4,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$option_keys = array(
+$picot_editor_converter_option_keys = array(
 	'picot_editor_converter_api_key',
 	'picot_editor_converter_provider',
 	'picot_editor_converter_model',
@@ -28,6 +28,6 @@ $option_keys = array(
 	'web_standards_ai_rewrite_available_models',
 );
 
-foreach ( $option_keys as $option_key ) {
-	delete_option( $option_key );
+foreach ( $picot_editor_converter_option_keys as $picot_editor_converter_option_key ) {
+	delete_option( $picot_editor_converter_option_key );
 }

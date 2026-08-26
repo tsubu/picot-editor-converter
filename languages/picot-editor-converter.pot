@@ -40,7 +40,10 @@ msgid "Picot Editor Converter"
 msgstr ""
 
 #. Plugin description shown on the Plugins screen.
-msgid "Reviews posts and pages and adapts them to the current editor format, applying AI-powered blocks, markup, structure optimization, and fine-grained proofreading."
+msgid ""
+"Reviews posts and pages and adapts them to the current editor format, "
+"applying AI-powered blocks, markup, structure optimization, and fine-grained"
+" proofreading."
 msgstr ""
 
 #: wp-content/plugins/picot-editor-converter/picot-editor-converter.php:229
@@ -184,8 +187,8 @@ msgstr ""
 
 #: wp-content/plugins/picot-editor-converter/includes/class-picot-editor-converter-admin-views.php:128
 msgid ""
-"Required only for Connector Approvals. If the WordPress AI plugin is already "
-"active, no further action is needed."
+"Required only for Connector Approvals. If the WordPress AI plugin is already"
+" active, no further action is needed."
 msgstr ""
 
 #: wp-content/plugins/picot-editor-converter/includes/class-picot-editor-converter-admin-views.php:133
@@ -219,8 +222,8 @@ msgstr ""
 
 #: wp-content/plugins/picot-editor-converter/includes/class-picot-editor-converter-admin-views.php:186
 msgid ""
-"Select a text model for optimizing. Refresh the list after changing provider "
-"connections."
+"Select a text model for optimizing. Refresh the list after changing provider"
+" connections."
 msgstr ""
 
 #. translators: %s: Recommended model name
@@ -354,4 +357,28 @@ msgstr ""
 msgid ""
 "No text models were found. Check the Claude, Gemini, or OpenAI connector "
 "connection."
+msgstr ""
+
+msgid "Common prompt"
+msgstr ""
+
+msgid "Individual prompt"
+msgstr ""
+
+msgid "Used only for this conversion. It is not saved."
+msgstr ""
+
+msgid "Optional instructions for this conversion only"
+msgstr ""
+
+msgid "Optional site-wide instructions for every conversion"
+msgstr ""
+
+msgid ""
+"Applied to every conversion in the Block Editor and Classic Editor. Leave "
+"blank to use only the built-in instructions. An individual prompt on the "
+"editor screen can add more instructions for a single conversion."
+msgstr ""
+
+msgid "Individual prompt for this conversion only"
 msgstr ""
