@@ -5,7 +5,7 @@
  * Plugin Name: Picot Editor Converter
  * Plugin URI: https://github.com/tsubu/picot-editor-converter
  * Description: Reviews posts and pages and adapts them to the current editor format, applying AI-powered blocks, markup, structure optimization, and fine-grained proofreading.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: PICOT
  * Author URI: https://picot.tokyo/aio/
  * License: GPL v2 or later
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PICOT_EDITOR_CONVERTER_VERSION', '1.0.1' );
+define( 'PICOT_EDITOR_CONVERTER_VERSION', '1.0.2' );
 define( 'PICOT_EDITOR_CONVERTER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'PICOT_EDITOR_CONVERTER_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PICOT_EDITOR_CONVERTER_API_TIMEOUT', 90 );
@@ -31,6 +31,7 @@ require_once PICOT_EDITOR_CONVERTER_PLUGIN_PATH . 'includes/class-picot-editor-c
 require_once PICOT_EDITOR_CONVERTER_PLUGIN_PATH . 'includes/class-picot-editor-converter-admin-views.php';
 require_once PICOT_EDITOR_CONVERTER_PLUGIN_PATH . 'includes/class-picot-editor-converter-rest-handlers.php';
 require_once PICOT_EDITOR_CONVERTER_PLUGIN_PATH . 'includes/class-picot-editor-converter-legacy-migration.php';
+require_once PICOT_EDITOR_CONVERTER_PLUGIN_PATH . 'includes/class-picot-editor-converter-mcp-integration.php';
 
 add_action( 'plugins_loaded', array( 'Picot_Editor_Converter_Legacy_Migration', 'maybe_migrate' ), 5 );
 
@@ -50,6 +51,8 @@ class Picot_Editor_Converter {
 		add_action( 'rest_api_init', array( $this, 'register_rest_routes' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
+
+		Picot_Editor_Converter_Mcp_Integration::init();
 	}
 
 	/**

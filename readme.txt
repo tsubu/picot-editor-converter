@@ -3,7 +3,7 @@ Contributors: tsubu
 Tags: ai, rewrite, claude, gemini, openai
 Requires at least: 7.0
 Tested up to: 7.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 8.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -25,6 +25,9 @@ You can set a **Common prompt** in the plugin settings for every conversion, and
 
 == Changelog ==
 
+= 1.0.2 =
+* Added Picot MCP integration (`picot_editor_converter` tool) for editor conversion.
+
 = 1.0.1 =
 * Clarified Common prompt and Individual prompt labels and behavior.
 * Stabilized the Individual prompt field in the Block Editor.
@@ -37,6 +40,9 @@ You can set a **Common prompt** in the plugin settings for every conversion, and
 * Includes common instructions and per-editor additional instructions.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Adds Picot MCP integration for editor conversion.
 
 = 1.0.1 =
 Improves Common/Individual prompt handling and Plugin Check compliance.
