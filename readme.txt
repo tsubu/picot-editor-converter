@@ -2,7 +2,7 @@
 Contributors: tsubu
 Tags: ai, rewrite, claude, gemini, openai
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.0.2
 Requires PHP: 8.3
 License: GPLv2 or later
